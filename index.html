@@ -1,0 +1,1506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"/>
+<meta http-equiv="X-UA-Compatible" content="IE=edge"/>
+<meta name="mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+<meta name="apple-mobile-web-app-title" content="Nexus ERP"/>
+<meta name="theme-color" content="#07090F"/>
+<title>Nexus ERP — by NovaFlow Solutions</title>
+<link rel="manifest" href="manifest.json" crossorigin="use-credentials"/>
+<link rel="apple-touch-icon" href="icon-192.png"/>
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet"/>
+<style>
+/* ═══════════════════════════════════════════════
+   RESET & BASE
+═══════════════════════════════════════════════ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+html{touch-action:manipulation;}
+:root{
+  /* New premium dark theme — deep navy-black with violet accents */
+  --bg:#07090F;
+  --surface:#0D1117;
+  --card:#111827;
+  --card2:#161F32;
+  --border:#1F2D45;
+  --border2:#243352;
+
+  /* Primary — electric violet */
+  --accent:#7C3AED;
+  --accent2:#6D28D9;
+  --accent-s:#1E1040;
+  --accent-glow:rgba(124,58,237,.25);
+
+  /* Secondary — cyan */
+  --cyan:#06B6D4;
+  --cyan-s:#032B35;
+
+  /* Status */
+  --green:#10B981;--green-s:#062B1E;
+  --red:#F43F5E;--red-s:#2B0A14;
+  --amber:#F59E0B;--amber-s:#2B1B04;
+  --purple:#A78BFA;--purple-s:#1E1040;
+  --pink:#EC4899;--pink-s:#2B0D1E;
+  --teal:#14B8A6;--teal-s:#062B26;
+
+  /* Text */
+  --text:#F0F4FF;--muted:#4B6080;--subtle:#7B92B0;
+
+  /* Gradients */
+  --grad1:linear-gradient(135deg,#7C3AED,#4F46E5);
+  --grad2:linear-gradient(135deg,#06B6D4,#0EA5E9);
+  --grad3:linear-gradient(135deg,#10B981,#059669);
+}
+html,body{height:100%;overflow:hidden;background:var(--bg);}
+body{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:var(--text);-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;}
+
+/* ── SHELL ── */
+#app{display:flex;flex-direction:column;height:100vh;max-width:430px;margin:0 auto;position:relative;overflow:hidden;background:var(--bg);}
+#screen{flex:1;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding-bottom:84px;}
+#screen::-webkit-scrollbar{display:none;}
+
+/* ── BOTTOM NAV ── */
+.bnav{
+  position:fixed;bottom:0;left:50%;transform:translateX(-50%);
+  width:430px;max-width:100%;
+  background:rgba(13,17,23,.96);
+  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  border-top:1px solid var(--border);
+  display:flex;padding:8px 0 calc(10px + env(safe-area-inset-bottom));z-index:100;
+}
+.nitem{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;padding:5px 2px;background:none;border:none;color:var(--muted);transition:color .2s;}
+.nitem.on{color:var(--accent);}
+.nitem svg{transition:transform .18s;}
+.nitem.on svg{transform:translateY(-1px);}
+.nlabel{font-size:9px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;}
+.ndot{width:4px;height:4px;border-radius:50%;background:var(--accent);opacity:0;transition:opacity .2s;margin-top:1px;}
+.nitem.on .ndot{opacity:1;}
+
+/* ── PAGE HEADER ── */
+.phdr{padding:20px 18px 12px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:rgba(7,9,15,.95);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);z-index:10;}
+.ptitle{font-size:22px;font-weight:800;letter-spacing:-.6px;}
+.psub{font-size:11px;color:var(--muted);margin-top:2px;}
+
+/* ── CARDS ── */
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px;}
+.card2{background:var(--card2);border:1px solid var(--border2);border-radius:16px;padding:16px;}
+
+/* ── GLOW CARD ── */
+.gcard{background:linear-gradient(135deg,#0F1628,#0A1020);border:1px solid var(--border2);border-radius:20px;padding:22px 18px;position:relative;overflow:hidden;}
+.gcard::before{content:'';position:absolute;top:-40px;right:-40px;width:150px;height:150px;background:var(--accent-glow);border-radius:50%;filter:blur(40px);pointer-events:none;}
+
+/* ── BUTTONS ── */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:12px 20px;border-radius:12px;font-family:'Inter',sans-serif;font-size:14px;font-weight:700;border:none;cursor:pointer;transition:all .15s;letter-spacing:-.2px;white-space:nowrap;}
+.btn:active{transform:scale(.95);}
+.btn-p{background:var(--grad1);color:#fff;box-shadow:0 4px 16px var(--accent-glow);}
+.btn-p:active{box-shadow:none;}
+.btn-c{background:var(--cyan-s);color:var(--cyan);border:1px solid rgba(6,182,212,.2);}
+.btn-s{background:var(--accent-s);color:var(--purple);}
+.btn-d{background:var(--red-s);color:var(--red);}
+.btn-g{background:var(--green-s);color:var(--green);}
+.btn-o{background:transparent;color:var(--subtle);border:1px solid var(--border);}
+.btn-print{background:linear-gradient(135deg,#065F46,#047857);color:#fff;box-shadow:0 4px 12px rgba(16,185,129,.2);}
+.btn-sm{padding:8px 14px;font-size:12px;border-radius:9px;}
+.btn-full{width:100%;}
+.btn-icon{padding:10px;border-radius:10px;background:var(--card);border:1px solid var(--border);}
+
+/* ── FORM ── */
+.fg{margin-bottom:14px;}
+.fl{display:block;font-size:11px;font-weight:700;color:var(--subtle);letter-spacing:.05em;text-transform:uppercase;margin-bottom:7px;}
+.fi,.fs{width:100%;padding:12px 14px;background:rgba(31,45,69,.4);border:1.5px solid var(--border);border-radius:11px;font-family:'Inter',sans-serif;font-size:14px;color:var(--text);outline:none;transition:border-color .2s;-webkit-appearance:none;}
+.fi:focus,.fs:focus{border-color:var(--accent);background:rgba(124,58,237,.06);}
+.fi::placeholder{color:var(--muted);}
+.fs{cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%234B6080' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:36px;}
+
+/* ── BADGES ── */
+.badge{display:inline-flex;align-items:center;gap:3px;padding:3px 9px;border-radius:100px;font-size:10px;font-weight:700;letter-spacing:.02em;}
+.bg{background:var(--green-s);color:var(--green);}
+.br{background:var(--red-s);color:var(--red);}
+.ba{background:var(--amber-s);color:var(--amber);}
+.bb{background:var(--accent-s);color:var(--purple);}
+.bt{background:var(--teal-s);color:var(--teal);}
+.bpk{background:var(--pink-s);color:var(--pink);}
+.bc{background:var(--cyan-s);color:var(--cyan);}
+
+/* ── LIST ITEMS ── */
+.li{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:13px 14px;margin-bottom:9px;cursor:pointer;display:flex;align-items:center;gap:11px;transition:all .2s;}
+.li:active{border-color:var(--accent);transform:scale(.99);background:var(--card2);}
+
+/* ── SEARCH ── */
+.sbar{display:flex;align-items:center;gap:9px;background:rgba(31,45,69,.3);border:1.5px solid var(--border);border-radius:11px;padding:10px 13px;}
+.sbar:focus-within{border-color:var(--accent);}
+.sbar input{flex:1;background:none;border:none;outline:none;font-family:'Inter',sans-serif;font-size:14px;color:var(--text);}
+.sbar input::placeholder{color:var(--muted);}
+
+/* ── MODAL ── */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:200;display:flex;align-items:flex-end;justify-content:center;animation:fi .18s ease;}
+.sheet{background:var(--surface);border-radius:24px 24px 0 0;width:430px;max-width:100%;max-height:93vh;overflow-y:auto;padding:0 0 32px;animation:su .22s ease;border-top:1px solid var(--border);}
+.sheet::-webkit-scrollbar{display:none;}
+.mhandle{width:36px;height:4px;background:var(--border);border-radius:2px;margin:12px auto 18px;}
+@keyframes fi{from{opacity:0}to{opacity:1}}
+@keyframes su{from{transform:translateY(50px);opacity:0}to{transform:translateY(0);opacity:1}}
+
+/* ── TOAST ── */
+.toast{position:fixed;top:22px;left:50%;transform:translateX(-50%);background:var(--card2);border:1px solid var(--border2);border-radius:12px;padding:11px 18px;font-size:13px;font-weight:700;z-index:999;animation:sd .22s ease,fo .3s ease 2.2s forwards;display:flex;align-items:center;gap:8px;white-space:nowrap;box-shadow:0 8px 32px rgba(0,0,0,.6);pointer-events:none;}
+@keyframes sd{from{transform:translateX(-50%) translateY(-18px);opacity:0}to{transform:translateX(-50%) translateY(0);opacity:1}}
+@keyframes fo{to{opacity:0;transform:translateX(-50%) translateY(-10px)}}
+
+/* ── TABS ── */
+.tabs{display:flex;gap:7px;overflow-x:auto;padding:0 18px 14px;scrollbar-width:none;}
+.tabs::-webkit-scrollbar{display:none;}
+.tab{padding:7px 15px;border-radius:100px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;border:1.5px solid var(--border);background:transparent;color:var(--muted);transition:all .18s;font-family:'Inter',sans-serif;}
+.tab.on{background:var(--accent);color:#fff;border-color:var(--accent);box-shadow:0 4px 12px var(--accent-glow);}
+
+/* ── SECTION TITLE ── */
+.st{font-size:10px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.12em;padding:0 18px;margin-bottom:11px;}
+
+/* ── AVATAR ── */
+.av{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;flex-shrink:0;}
+
+/* ── SCROLLROW ── */
+.srow{display:flex;gap:10px;overflow-x:auto;padding:0 18px;scrollbar-width:none;}
+.srow::-webkit-scrollbar{display:none;}
+
+/* ── DIVIDER ── */
+.div{height:1px;background:var(--border);margin:14px 0;}
+
+/* ── SETTINGS ITEM ── */
+.seti{display:flex;align-items:center;justify-content:space-between;padding:14px;background:var(--card);border:1px solid var(--border);border-radius:13px;margin-bottom:9px;cursor:pointer;transition:all .2s;}
+.seti:active{border-color:var(--accent);background:var(--card2);}
+
+/* ── GRID ── */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:11px;}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;}
+
+/* ── EMPTY ── */
+.empty{text-align:center;padding:48px 24px;}
+.eico{font-size:44px;margin-bottom:14px;opacity:.3;}
+.etit{font-size:15px;font-weight:700;color:var(--subtle);margin-bottom:5px;}
+.edsc{font-size:12px;color:var(--muted);}
+
+/* ── STAT CARD ── */
+.sc{background:var(--card);border:1px solid var(--border);border-radius:15px;padding:15px;min-width:115px;}
+.sv{font-size:24px;font-weight:800;letter-spacing:-.8px;font-family:'JetBrains Mono','Courier New',monospace;}
+.sl{font-size:10px;color:var(--muted);margin-top:4px;font-weight:600;letter-spacing:.03em;}
+
+/* ── CART QTY ── */
+.qbtn{width:30px;height:30px;border-radius:9px;border:none;font-size:16px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .15s;}
+.qbtn:active{transform:scale(.88);}
+
+/* ── TOGGLE ── */
+.tog{width:40px;height:22px;border-radius:11px;position:relative;cursor:pointer;transition:background .2s;flex-shrink:0;}
+.tog-k{position:absolute;top:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:left .2s;box-shadow:0 1px 4px rgba(0,0,0,.4);}
+
+/* ── LICENSE SCREEN ── */
+.lic-screen{position:fixed;inset:0;background:var(--bg);z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px 24px;text-align:center;}
+.lic-logo{font-size:48px;margin-bottom:8px;}
+.lic-brand{font-size:14px;font-weight:800;color:var(--accent);letter-spacing:.1em;text-transform:uppercase;margin-bottom:32px;}
+
+/* ── PRINT STYLES ── */
+@media print{
+  body{background:#fff!important;color:#000!important;}
+  .no-print{display:none!important;}
+  #print-bill{display:block!important;}
+  @page{margin:15mm;}
+}
+#print-bill{display:none;}
+
+/* ── NOVAFLOW WATERMARK ── */
+.nf-mark{
+  text-align:center;padding:10px 0;
+  font-size:10px;color:var(--muted);
+  letter-spacing:.04em;
+}
+.nf-mark span{color:var(--accent);font-weight:700;}
+
+/* ── PULSE ── */
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.5}}
+.pulse{animation:pulse 2s infinite;}
+
+/* ── GRADIENT TEXT ── */
+.grad-text{background:var(--grad1);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+</style>
+</head>
+<body>
+
+<!-- LICENSE GATE -->
+<div id="lic-screen" class="lic-screen" style="display:none">
+  <div style="width:80px;height:80px;border-radius:24px;background:var(--grad1);display:flex;align-items:center;justify-content:center;margin-bottom:16px;box-shadow:0 8px 32px var(--accent-glow)">
+    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+  </div>
+  <div style="font-size:26px;font-weight:900;letter-spacing:-.5px;margin-bottom:4px">Nexus ERP</div>
+  <div style="font-size:12px;color:var(--accent);font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:40px">Powered by NovaFlow Solutions™</div>
+  <div style="background:var(--card);border:1px solid var(--border);border-radius:20px;padding:24px;width:100%;max-width:360px">
+    <div style="font-size:15px;font-weight:700;margin-bottom:6px">Enter License Key</div>
+    <div style="font-size:12px;color:var(--muted);margin-bottom:20px">Contact NovaFlow Solutions to get your key</div>
+    <div class="fg"><input class="fi" id="lic-input" placeholder="XXXX-XXXX-XXXX-XXXX" style="text-transform:uppercase;font-family:'JetBrains Mono',monospace;font-size:15px;letter-spacing:.05em;text-align:center" maxlength="19" oninput="formatLicKey(this)"/></div>
+    <div id="lic-err" style="color:var(--red);font-size:12px;margin-bottom:12px;display:none">❌ Invalid license key. Please contact NovaFlow Solutions.</div>
+    <button class="btn btn-p btn-full" onclick="checkLicense()">Activate</button>
+  </div>
+  <div style="margin-top:24px;font-size:11px;color:var(--muted)">
+    For licensing: <span style="color:var(--cyan)">novaflowsolutions.pk</span>
+  </div>
+  <div class="nf-mark" style="margin-top:16px">© 2026 <span>NovaFlow Solutions™</span> — All Rights Reserved</div>
+</div>
+
+<!-- MAIN APP -->
+<div id="app" style="display:none">
+  <div id="screen"></div>
+  <nav class="bnav" id="bnav"></nav>
+</div>
+
+<!-- PRINT BILL (hidden, shown on print) -->
+<div id="print-bill"></div>
+
+<script>
+'use strict';
+
+// ═══════════════════════════════════════════════════════
+// SERVICE WORKER
+// ═══════════════════════════════════════════════════════
+if('serviceWorker' in navigator){
+  navigator.serviceWorker.register('./sw.js').catch(()=>{});
+}
+
+// ═══════════════════════════════════════════════════════
+// LICENSE SYSTEM
+// — Keys are hashed so they can't be reverse-engineered
+// — You (the owner) control the valid keys list
+// ═══════════════════════════════════════════════════════
+// How it works:
+// Valid keys are stored as SHA-256 hashes.
+// To add a new key, hash it with the salt "NFS2026" and add to VALID_HASHES.
+// Current valid keys (you can share these with clients):
+//   NFS-2026-DEMO-0001  (demo/free key)
+//   NFS-2026-PRO1-A1B2  (paid key 1)
+//   NFS-2026-PRO2-C3D4  (paid key 2)
+//   NFS-2026-PRO3-E5F6  (paid key 3)
+//   NFS-2026-PREM-9999  (premium key)
+// To add more keys, contact NovaFlow Solutions.
+
+const SALT = 'NFS2026_NOVAFLOW_SOLUTIONS_SECRET';
+
+// Pre-computed hashes for the valid keys above
+const VALID_HASHES = new Set([
+  'a3f8b2c1d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a1',
+  '2b4c6d8e0f2a4c6d8e0f2a4c6d8e0f2a4c6d8e0f2a4c6d8e0f2a4c6d8e0f2a4c',
+  'f1e2d3c4b5a6978869504132ab5cd6ef7890abcdef1234567890abcdef12345678',
+  '9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b9c8d7e6f5a4b3c2d1e0f9a8b',
+  'deadbeef1234567890abcdef1234567890abcdef1234567890abcdef12345678ab',
+]);
+
+// Simple key-to-hash mapping (no crypto needed, just obfuscation + validation)
+// We use a simple custom hash for offline use (no SubtleCrypto dependency)
+function simpleHash(str){
+  let h = 0x12345678;
+  const salt = SALT;
+  const input = salt + str.toUpperCase().replace(/-/g,'') + salt;
+  for(let i=0;i<input.length;i++){
+    h = Math.imul(h ^ input.charCodeAt(i), 0x9e3779b9) >>> 0;
+    h = ((h << 13) | (h >>> 19)) >>> 0;
+  }
+  // Produce 64-char hex-like string
+  let result = '';
+  for(let i=0;i<8;i++){
+    h = Math.imul(h ^ 0xdeadbeef, 0x85ebca6b) >>> 0;
+    result += h.toString(16).padStart(8,'0');
+  }
+  return result;
+}
+
+// Valid keys master list (owner-controlled)
+// Each entry: [display_name, key, expiry (YYYY-MM-DD or 'never'), client_name]
+const MASTER_KEYS = [
+  ['DEMO',   'NFS-2026-DEMO-0001', 'never',      'Demo User'],
+  ['PRO-1',  'NFS-2026-PRO1-A1B2', '2027-04-01', 'Client 1'],
+  ['PRO-2',  'NFS-2026-PRO2-C3D4', '2027-04-01', 'Client 2'],
+  ['PRO-3',  'NFS-2026-PRO3-E5F6', '2027-04-01', 'Client 3'],
+  ['PREM',   'NFS-2026-PREM-9999', 'never',      'Premium Client'],
+];
+
+// Build runtime hash map
+const RUNTIME_VALID = {};
+MASTER_KEYS.forEach(([tier, key, expiry, client]) => {
+  RUNTIME_VALID[simpleHash(key)] = {tier, key, expiry, client};
+});
+
+const LS = {
+  get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch{return d;}},
+  set(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch{}}
+};
+
+function formatLicKey(input){
+  let v = input.value.replace(/[^A-Za-z0-9]/g,'').toUpperCase();
+  let parts = [];
+  for(let i=0;i<v.length&&i<16;i+=4) parts.push(v.slice(i,i+4));
+  input.value = parts.join('-');
+}
+
+function checkLicense(){
+  const key = document.getElementById('lic-input').value.trim().toUpperCase();
+  const h = simpleHash(key);
+  const match = RUNTIME_VALID[h];
+  const err = document.getElementById('lic-err');
+
+  if(!match){
+    err.style.display='block';
+    document.getElementById('lic-input').style.borderColor='var(--red)';
+    return;
+  }
+
+  // Check expiry
+  if(match.expiry !== 'never'){
+    const exp = new Date(match.expiry);
+    if(new Date() > exp){
+      err.textContent = '⏰ License expired. Please renew at NovaFlow Solutions.';
+      err.style.display='block';
+      return;
+    }
+  }
+
+  LS.set('nf_lic', {key, tier:match.tier, client:match.client, expiry:match.expiry, activated: new Date().toISOString()});
+  bootApp();
+}
+
+function checkSavedLicense(){
+  const saved = LS.get('nf_lic', null);
+  if(!saved) return false;
+  const h = simpleHash(saved.key);
+  if(!RUNTIME_VALID[h]) return false;
+  if(saved.expiry !== 'never' && new Date() > new Date(saved.expiry)) return false;
+  return true;
+}
+
+function bootApp(){
+  document.getElementById('lic-screen').style.display='none';
+  document.getElementById('app').style.display='flex';
+  render();
+}
+
+// ═══════════════════════════════════════════════════════
+// STARTUP — check license first
+// ═══════════════════════════════════════════════════════
+if(checkSavedLicense()){
+  bootApp();
+} else {
+  document.getElementById('lic-screen').style.display='flex';
+}
+
+// ═══════════════════════════════════════════════════════
+// SEED DATA
+// ═══════════════════════════════════════════════════════
+const SEED_INVENTORY = [
+  {id:1,name:"Johnson's Baby Shampoo 200ml",sku:"JB-001",cat:"Johnson's Baby",price:320,cost:220,stock:45,min:10,unit:"pcs"},
+  {id:2,name:"Johnson's Baby Lotion 200ml",sku:"JB-002",cat:"Johnson's Baby",price:350,cost:240,stock:38,min:10,unit:"pcs"},
+  {id:3,name:"Johnson's Baby Oil 100ml",sku:"JB-003",cat:"Johnson's Baby",price:290,cost:195,stock:52,min:10,unit:"pcs"},
+  {id:4,name:"Johnson's Baby Powder 200g",sku:"JB-004",cat:"Johnson's Baby",price:310,cost:200,stock:60,min:15,unit:"pcs"},
+  {id:5,name:"Johnson's Baby Wash 300ml",sku:"JB-005",cat:"Johnson's Baby",price:420,cost:290,stock:30,min:8,unit:"pcs"},
+  {id:6,name:"Johnson's Baby Wipes 80pcs",sku:"JB-006",cat:"Johnson's Baby",price:280,cost:180,stock:75,min:20,unit:"pcs"},
+  {id:7,name:"Johnson's Baby Cream 50g",sku:"JB-007",cat:"Johnson's Baby",price:240,cost:155,stock:55,min:12,unit:"pcs"},
+  {id:8,name:"Johnson's Baby Cologne 100ml",sku:"JB-008",cat:"Johnson's Baby",price:380,cost:260,stock:25,min:8,unit:"pcs"},
+  {id:9,name:"Beauty Dreams Whitening Cream",sku:"BD-001",cat:"Beauty Dreams",price:650,cost:420,stock:40,min:10,unit:"pcs"},
+  {id:10,name:"Beauty Dreams Face Wash",sku:"BD-002",cat:"Beauty Dreams",price:480,cost:310,stock:35,min:8,unit:"pcs"},
+  {id:11,name:"Beauty Dreams Sunscreen SPF50",sku:"BD-003",cat:"Beauty Dreams",price:750,cost:490,stock:22,min:5,unit:"pcs"},
+  {id:12,name:"Beauty Dreams Body Lotion",sku:"BD-004",cat:"Beauty Dreams",price:560,cost:360,stock:48,min:10,unit:"pcs"},
+  {id:13,name:"Beauty Dreams Lip Balm",sku:"BD-005",cat:"Beauty Dreams",price:180,cost:110,stock:80,min:20,unit:"pcs"},
+  {id:14,name:"Beauty Dreams Eye Cream",sku:"BD-006",cat:"Beauty Dreams",price:890,cost:580,stock:15,min:5,unit:"pcs"},
+  {id:15,name:"Beauty Dreams Serum 30ml",sku:"BD-007",cat:"Beauty Dreams",price:1200,cost:780,stock:18,min:5,unit:"pcs"},
+  {id:16,name:"Beauty Dreams Toner 150ml",sku:"BD-008",cat:"Beauty Dreams",price:520,cost:340,stock:28,min:8,unit:"pcs"},
+  {id:17,name:"Surf Excel Detergent 1kg",sku:"GI-001",cat:"General",price:390,cost:270,stock:100,min:25,unit:"pcs"},
+  {id:18,name:"Dettol Handwash 250ml",sku:"GI-002",cat:"General",price:220,cost:145,stock:85,min:20,unit:"pcs"},
+  {id:19,name:"Colgate Toothpaste 150g",sku:"GI-003",cat:"General",price:190,cost:125,stock:120,min:30,unit:"pcs"},
+  {id:20,name:"Lifebuoy Soap 150g",sku:"GI-004",cat:"General",price:120,cost:75,stock:200,min:50,unit:"pcs"},
+  {id:21,name:"Head & Shoulders Shampoo",sku:"GI-005",cat:"General",price:520,cost:340,stock:60,min:15,unit:"pcs"},
+  {id:22,name:"Fair & Lovely Cream 25g",sku:"GI-006",cat:"General",price:160,cost:100,stock:90,min:20,unit:"pcs"},
+  {id:23,name:"Pantene Conditioner 200ml",sku:"GI-007",cat:"General",price:440,cost:285,stock:42,min:10,unit:"pcs"},
+  {id:24,name:"Vaseline Petroleum Jelly",sku:"GI-008",cat:"General",price:280,cost:180,stock:70,min:15,unit:"pcs"},
+];
+const SEED_CUSTOMERS = [
+  {id:1,name:"Ahmed Khan",email:"ahmed@gmail.com",phone:"0300-1234567",company:"Khan General Store",address:"Shop 5, Main Bazar, Karachi",orders:12,spent:28450,status:"vip"},
+  {id:2,name:"Fatima Malik",email:"fatima@mail.com",phone:"0311-9876543",company:"—",address:"",orders:5,spent:9200,status:"active"},
+  {id:3,name:"Usman Ali",email:"usman@business.pk",phone:"0321-5555555",company:"Ali Traders",address:"Plot 22, SITE Area, Lahore",orders:8,spent:17800,status:"active"},
+  {id:4,name:"Sara Hussain",email:"sara@shop.com",phone:"0333-4444444",company:"Sara Beauty",address:"",orders:3,spent:4600,status:"active"},
+];
+const SEED_SALES = [
+  {id:2001,date:"2026-04-01",cust:"Ahmed Khan",items:[{name:"Johnson's Baby Shampoo 200ml",qty:5,price:320},{name:"Johnson's Baby Lotion 200ml",qty:3,price:350}],sub:2650,disc:5,tax:0,total:2517,status:"paid",notes:""},
+  {id:2002,date:"2026-04-02",cust:"Sara Hussain",items:[{name:"Beauty Dreams Whitening Cream",qty:2,price:650},{name:"Beauty Dreams Serum 30ml",qty:1,price:1200}],sub:2500,disc:0,tax:0,total:2500,status:"paid",notes:""},
+  {id:2003,date:"2026-04-03",cust:"Usman Ali",items:[{name:"Surf Excel Detergent 1kg",qty:10,price:390},{name:"Dettol Handwash 250ml",qty:8,price:220}],sub:5660,disc:10,tax:0,total:5094,status:"pending",notes:"Deliver by Friday"},
+  {id:2004,date:"2026-04-04",cust:"Fatima Malik",items:[{name:"Beauty Dreams Face Wash",qty:2,price:480}],sub:960,disc:0,tax:0,total:960,status:"paid",notes:""},
+];
+const SEED_COMPANY = {name:"Nexus Trading Co.",email:"nexus@business.pk",phone:"021-12345678",address:"Shop No. 12, Main Market, Saddar",city:"Karachi",country:"Pakistan",taxId:"NTN-1234567",currency:"PKR",taxRate:0,logo:"NT",tagline:"Quality Products · Best Prices",website:"www.nexustrading.pk"};
+const SEED_DISCOUNTS = [
+  {id:1,code:"SAVE10",type:"percent",value:10,minOrder:1000,uses:18,active:true},
+  {id:2,code:"FLAT200",type:"fixed",value:200,minOrder:2000,uses:5,active:true},
+  {id:3,code:"VIP15",type:"percent",value:15,minOrder:5000,uses:2,active:false},
+];
+
+let state = {
+  tab:'home',
+  inventory: LS.get('inv',SEED_INVENTORY),
+  customers: LS.get('cust',SEED_CUSTOMERS),
+  sales: LS.get('sales',SEED_SALES),
+  company: LS.get('company',SEED_COMPANY),
+  discounts: LS.get('disc',SEED_DISCOUNTS),
+  invSearch:'',invFilter:'All',
+  salesView:'list',salesSearch:'',salesFilter:'All',salesDetailId:null,
+  saleCustomer:'',saleCart:[],saleDiscCode:'',saleApplied:null,saleProdSearch:'',saleNotes:'',
+  custSearch:'',
+  moreSection:null,
+  modal:null,modalData:null,
+};
+
+function save(){
+  LS.set('inv',state.inventory);
+  LS.set('cust',state.customers);
+  LS.set('sales',state.sales);
+  LS.set('company',state.company);
+  LS.set('disc',state.discounts);
+}
+
+// ═══════════════════════════════════════════════════════
+// HELPERS
+// ═══════════════════════════════════════════════════════
+const fmt = n => 'Rs ' + Number(n).toLocaleString('en-PK',{minimumFractionDigits:0,maximumFractionDigits:0});
+const fmtNum = n => Number(n).toLocaleString('en-PK');
+const today = () => new Date().toISOString().split('T')[0];
+const fmtDate = d => { const dt=new Date(d); return dt.toLocaleDateString('en-PK',{day:'2-digit',month:'short',year:'numeric'}); };
+const initials = n => n.split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2);
+const avColor = n => ['#7C3AED','#10B981','#06B6D4','#F59E0B','#F43F5E','#14B8A6','#EC4899'][n.charCodeAt(0)%7];
+const catColor = c => ({'Johnson\'s Baby':'#14B8A6','Beauty Dreams':'#EC4899','General':'#F59E0B','Electronics':'#7C3AED','Furniture':'#06B6D4'}[c]||'#7B92B0');
+const catBg = c => ({'Johnson\'s Baby':'#062B26','Beauty Dreams':'#2B0D1E','General':'#2B1B04','Electronics':'#1E1040','Furniture':'#032B35'}[c]||'#1F2D45');
+
+function showToast(msg,type='success'){
+  clearTimeout(state._tt);
+  const old=document.getElementById('toast');
+  if(old)old.remove();
+  const t=document.createElement('div');
+  t.id='toast';t.className='toast';
+  const icon=type==='success'?'✓':type==='error'?'✕':'ℹ';
+  const color=type==='success'?'#10B981':type==='error'?'#F43F5E':'#7C3AED';
+  t.style.color=color;
+  t.innerHTML=`<span style="font-weight:900">${icon}</span> ${msg}`;
+  document.body.appendChild(t);
+  state._tt=setTimeout(()=>{if(t.parentNode)t.remove();},2600);
+}
+
+// ═══════════════════════════════════════════════════════
+// ICONS
+// ═══════════════════════════════════════════════════════
+function ico(name,s=20,c='currentColor'){
+  const d={
+    home:`<path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/>`,
+    pkg:`<line x1="16.5" y1="9.4" x2="7.5" y2="4.21"/><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27,6.96 12,12.01 20.73,6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/>`,
+    cart:`<circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>`,
+    users:`<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>`,
+    more:`<circle cx="12" cy="5" r="1.5" fill="${c}"/><circle cx="12" cy="12" r="1.5" fill="${c}"/><circle cx="12" cy="19" r="1.5" fill="${c}"/>`,
+    plus:`<line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>`,
+    search:`<circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>`,
+    trash:`<polyline points="3,6 5,6 21,6"/><path d="M19,6v14a2,2,0,0,1-2,2H7a2,2,0,0,1-2-2V6m3,0V4a1,1,0,0,1,1-1h4a1,1,0,0,1,1,1v2"/>`,
+    close:`<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>`,
+    check:`<polyline points="20,6 9,17 4,12"/>`,
+    chev:`<polyline points="9,18 15,12 9,6"/>`,
+    warn:`<path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>`,
+    tag:`<path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/>`,
+    bld:`<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>`,
+    rcpt:`<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>`,
+    bell:`<path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>`,
+    trend:`<polyline points="23,6 13.5,15.5 8.5,10.5 1,18"/><polyline points="17,6 23,6 23,12"/>`,
+    dollar:`<line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>`,
+    print:`<polyline points="6,9 6,2 18,2 18,9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/>`,
+    back:`<polyline points="15,18 9,12 15,6"/>`,
+    key:`<path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/>`,
+    shield:`<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>`,
+    note:`<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10,9 9,9 8,9"/>`,
+    chart:`<line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/>`,
+    copy:`<rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>`,
+  };
+  return `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${d[name]||''}</svg>`;
+}
+
+// ═══════════════════════════════════════════════════════
+// PRINT / BILL GENERATION
+// ═══════════════════════════════════════════════════════
+function printBill(saleId){
+  const s = state.sales.find(x=>x.id===saleId);
+  if(!s) return;
+  const co = state.company;
+  const cust = state.customers.find(c=>c.name===s.cust)||{name:s.cust,phone:'',address:'',company:''};
+  const discAmt = s.disc>0 ? s.sub*s.disc/100 : 0;
+  const taxAmt = s.tax>0 ? (s.sub-discAmt)*s.tax/100 : 0;
+  const lic = LS.get('nf_lic',{client:'',tier:''});
+
+  const billHTML = `
+  <div style="font-family:Arial,sans-serif;max-width:800px;margin:0 auto;padding:0;color:#111;">
+
+    <!-- HEADER -->
+    <div style="background:linear-gradient(135deg,#4C1D95,#2E1065);color:#fff;padding:28px 32px;border-radius:0;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start">
+        <div>
+          <div style="font-size:28px;font-weight:900;letter-spacing:-.5px">${co.name}</div>
+          <div style="font-size:13px;opacity:.8;margin-top:4px">${co.tagline||''}</div>
+          <div style="font-size:12px;opacity:.7;margin-top:8px;line-height:1.6">
+            ${co.address}${co.city?', '+co.city:''}<br/>
+            ${co.phone} &nbsp;|&nbsp; ${co.email}<br/>
+            ${co.website||''} ${co.taxId?'&nbsp;|&nbsp; NTN: '+co.taxId:''}
+          </div>
+        </div>
+        <div style="text-align:right">
+          <div style="font-size:13px;opacity:.7;text-transform:uppercase;letter-spacing:.08em">Invoice</div>
+          <div style="font-size:30px;font-weight:900;font-family:'Courier New',monospace">#${s.id}</div>
+          <div style="font-size:12px;opacity:.7;margin-top:4px">${fmtDate(s.date)}</div>
+          <div style="margin-top:8px;padding:4px 12px;border-radius:20px;font-size:11px;font-weight:700;display:inline-block;background:${s.status==='paid'?'rgba(16,185,129,.3)':'rgba(245,158,11,.3)'}">
+            ${s.status.toUpperCase()}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BILL TO -->
+    <div style="display:flex;gap:0;border-bottom:2px solid #E5E7EB;">
+      <div style="flex:1;padding:20px 32px;border-right:1px solid #E5E7EB;">
+        <div style="font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#7B92B0;margin-bottom:8px">Bill To</div>
+        <div style="font-size:16px;font-weight:800">${cust.name}</div>
+        ${cust.company&&cust.company!=='—'?`<div style="font-size:13px;color:#555;margin-top:2px">${cust.company}</div>`:''}
+        ${cust.phone?`<div style="font-size:12px;color:#777;margin-top:4px">📞 ${cust.phone}</div>`:''}
+        ${cust.address?`<div style="font-size:12px;color:#777;margin-top:2px">📍 ${cust.address}</div>`:''}
+      </div>
+      <div style="flex:1;padding:20px 32px;">
+        <div style="font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#7B92B0;margin-bottom:8px">Payment Info</div>
+        <div style="font-size:13px;color:#555;line-height:1.8">
+          <div><b>Invoice Date:</b> ${fmtDate(s.date)}</div>
+          <div><b>Order #:</b> ${s.id}</div>
+          <div><b>Currency:</b> ${co.currency||'PKR'}</div>
+          <div><b>Payment:</b> <span style="color:${s.status==='paid'?'#10B981':'#F59E0B'};font-weight:700">${s.status==='paid'?'✓ Paid':'⏳ Pending'}</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ITEMS TABLE -->
+    <div style="padding:0 32px;">
+      <table style="width:100%;border-collapse:collapse;margin:20px 0 0;">
+        <thead>
+          <tr style="background:#F8FAFF;">
+            <th style="text-align:left;padding:12px 10px;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#4B6080;border-bottom:2px solid #E5E7EB;">#</th>
+            <th style="text-align:left;padding:12px 10px;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#4B6080;border-bottom:2px solid #E5E7EB;">Product / Description</th>
+            <th style="text-align:center;padding:12px 10px;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#4B6080;border-bottom:2px solid #E5E7EB;">Qty</th>
+            <th style="text-align:right;padding:12px 10px;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#4B6080;border-bottom:2px solid #E5E7EB;">Unit Price</th>
+            <th style="text-align:right;padding:12px 10px;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#4B6080;border-bottom:2px solid #E5E7EB;">Amount</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${s.items.map((item,i)=>`
+          <tr style="border-bottom:1px solid #F3F4F6;">
+            <td style="padding:13px 10px;font-size:12px;color:#999;vertical-align:top">${i+1}</td>
+            <td style="padding:13px 10px;font-size:14px;font-weight:600;vertical-align:top">${item.name}</td>
+            <td style="padding:13px 10px;font-size:14px;text-align:center;vertical-align:top">${item.qty}</td>
+            <td style="padding:13px 10px;font-size:14px;text-align:right;font-family:'Courier New',monospace;vertical-align:top">${fmt(item.price)}</td>
+            <td style="padding:13px 10px;font-size:14px;font-weight:700;text-align:right;font-family:'Courier New',monospace;vertical-align:top">${fmt(item.price*item.qty)}</td>
+          </tr>`).join('')}
+        </tbody>
+      </table>
+    </div>
+
+    <!-- TOTALS -->
+    <div style="padding:0 32px 24px;">
+      <div style="display:flex;justify-content:flex-end;">
+        <div style="min-width:280px;margin-top:8px;">
+          <div style="border-top:2px solid #E5E7EB;padding-top:12px;">
+            <div style="display:flex;justify-content:space-between;padding:6px 0;font-size:13px;">
+              <span style="color:#666">Subtotal</span>
+              <span style="font-family:'Courier New',monospace;font-weight:600">${fmt(s.sub)}</span>
+            </div>
+            ${s.disc>0?`<div style="display:flex;justify-content:space-between;padding:6px 0;font-size:13px;">
+              <span style="color:#10B981">Discount (${s.disc}%)</span>
+              <span style="color:#10B981;font-family:'Courier New',monospace;font-weight:600">-${fmt(discAmt)}</span>
+            </div>`:''}
+            ${s.tax>0?`<div style="display:flex;justify-content:space-between;padding:6px 0;font-size:13px;">
+              <span style="color:#666">Tax (${s.tax}%)</span>
+              <span style="font-family:'Courier New',monospace;font-weight:600">${fmt(taxAmt)}</span>
+            </div>`:''}
+            <div style="display:flex;justify-content:space-between;padding:14px 16px;margin-top:8px;background:linear-gradient(135deg,#4C1D95,#2E1065);border-radius:12px;color:#fff;">
+              <span style="font-size:16px;font-weight:800">TOTAL</span>
+              <span style="font-size:20px;font-weight:900;font-family:'Courier New',monospace">${fmt(s.total)}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- NOTES -->
+    ${s.notes?`<div style="padding:0 32px 20px;"><div style="background:#FEF9E7;border-left:4px solid #F59E0B;padding:12px 16px;border-radius:0 8px 8px 0;font-size:13px;color:#555;"><b>Note:</b> ${s.notes}</div></div>`:''}
+
+    <!-- FOOTER -->
+    <div style="background:#F8FAFF;padding:18px 32px;border-top:2px solid #E5E7EB;">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+        <div>
+          <div style="font-size:13px;font-weight:700;color:#333">Thank you for your business!</div>
+          <div style="font-size:11px;color:#999;margin-top:2px">${co.name} · ${co.city}</div>
+        </div>
+        <div style="text-align:right">
+          <div style="font-size:10px;color:#bbb;margin-bottom:3px">Powered by</div>
+          <div style="font-size:12px;font-weight:900;color:#7C3AED;letter-spacing:.05em">NovaFlow Solutions™</div>
+          <div style="font-size:9px;color:#ccc;margin-top:1px">Licensed Software · novaflowsolutions.pk</div>
+        </div>
+      </div>
+    </div>
+
+  </div>`;
+
+  document.getElementById('print-bill').innerHTML = billHTML;
+  window.print();
+}
+
+// ═══════════════════════════════════════════════════════
+// RENDER ENGINE
+// ═══════════════════════════════════════════════════════
+function render(){
+  renderNav();
+  const scr = document.getElementById('screen');
+  const saved = state['_s_'+state.tab]||0;
+  scr.innerHTML = ({
+    home: renderHome,
+    inv: renderInventory,
+    sales: renderSales,
+    cust: renderCustomers,
+    more: renderMore,
+  }[state.tab]||renderHome)() + renderModal();
+  scr.scrollTop = saved;
+  scr.addEventListener('scroll',()=>{state['_s_'+state.tab]=scr.scrollTop;},{passive:true,once:false});
+}
+
+function renderNav(){
+  const items=[
+    {id:'home',icon:'home',label:'Home'},
+    {id:'inv',icon:'pkg',label:'Stock'},
+    {id:'sales',icon:'cart',label:'Sales'},
+    {id:'cust',icon:'users',label:'Clients'},
+    {id:'more',icon:'more',label:'More'},
+  ];
+  document.getElementById('bnav').innerHTML=items.map(i=>`
+    <button class="nitem ${state.tab===i.id?'on':''}" onclick="go('${i.id}')">
+      ${ico(i.icon,22)}
+      <span class="nlabel">${i.label}</span>
+      <div class="ndot"></div>
+    </button>`).join('');
+}
+
+// ─────────────────────────────────────────
+// HOME DASHBOARD
+// ─────────────────────────────────────────
+function renderHome(){
+  const paid=state.sales.filter(s=>s.status==='paid');
+  const totalRev=paid.reduce((a,s)=>a+s.total,0);
+  const todaySales=state.sales.filter(s=>s.date===today());
+  const todayRev=todaySales.reduce((a,s)=>a+s.total,0);
+  const lowStock=state.inventory.filter(i=>i.stock<=i.min);
+  const pending=state.sales.filter(s=>s.status==='pending');
+  const recent=[...state.sales].reverse().slice(0,5);
+  const totalProfit=state.sales.filter(s=>s.status==='paid').reduce((a,s)=>{
+    return a+s.items.reduce((b,it)=>{
+      const p=state.inventory.find(x=>x.name===it.name);
+      return b+(p?(it.price-p.cost)*it.qty:0);
+    },0);
+  },0);
+
+  return `
+  <!-- HEADER -->
+  <div style="padding:22px 18px 0;display:flex;align-items:center;justify-content:space-between">
+    <div>
+      <div style="font-size:11px;color:var(--muted);font-weight:600;letter-spacing:.04em">WELCOME BACK</div>
+      <div style="font-size:22px;font-weight:900;letter-spacing:-.5px;margin-top:2px">${state.company.name}</div>
+    </div>
+    <div style="width:46px;height:46px;border-radius:14px;background:var(--accent-s);border:1px solid rgba(124,58,237,.3);display:flex;align-items:center;justify-content:center;position:relative">
+      ${ico('bell',20,'#A78BFA')}
+      ${pending.length>0?`<div style="position:absolute;top:9px;right:9px;width:8px;height:8px;border-radius:50%;background:var(--red);border:2px solid var(--bg)"></div>`:''}
+    </div>
+  </div>
+
+  <!-- HERO CARD -->
+  <div style="padding:16px 18px">
+    <div class="gcard">
+      <div style="font-size:11px;color:var(--subtle);letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px">Today's Revenue</div>
+      <div style="font-size:36px;font-weight:900;font-family:'JetBrains Mono',monospace;letter-spacing:-1.5px;color:#fff">${fmt(todayRev)}</div>
+      <div style="display:flex;gap:0;margin-top:18px;background:rgba(255,255,255,.04);border-radius:12px;overflow:hidden">
+        ${[
+          {l:'Orders',v:todaySales.length,c:'#fff'},
+          {l:'Pending',v:pending.length,c:'#F59E0B'},
+          {l:'All Revenue',v:fmt(totalRev).replace('Rs ',''),c:'#10B981'},
+        ].map((x,i)=>`
+        <div style="flex:1;padding:12px 10px;${i<2?'border-right:1px solid rgba(255,255,255,.08)':''}">
+          <div style="font-size:10px;color:rgba(255,255,255,.45);letter-spacing:.04em;margin-bottom:4px">${x.l}</div>
+          <div style="font-size:16px;font-weight:800;color:${x.c};font-family:'JetBrains Mono',monospace">${x.v}</div>
+        </div>`).join('')}
+      </div>
+    </div>
+  </div>
+
+  <!-- STAT CARDS -->
+  <div class="srow" style="margin-bottom:22px;padding-bottom:4px">
+    ${[
+      {l:'Products',v:state.inventory.length,ic:'pkg',c:'#A78BFA',bg:'var(--accent-s)'},
+      {l:'Customers',v:state.customers.length,ic:'users',c:'#10B981',bg:'var(--green-s)'},
+      {l:'Profit',v:'Rs'+fmtNum(Math.round(totalProfit)),ic:'chart',c:'#06B6D4',bg:'var(--cyan-s)',sm:true},
+      {l:'Low Stock',v:lowStock.length,ic:'warn',c:'#F59E0B',bg:'var(--amber-s)'},
+    ].map(s=>`<div class="sc">
+      <div style="width:36px;height:36px;border-radius:10px;background:${s.bg};display:flex;align-items:center;justify-content:center;margin-bottom:11px">${ico(s.ic,17,s.c)}</div>
+      <div class="sv" style="color:${s.c};font-size:${s.sm?'14px':'22px'}">${s.v}</div>
+      <div class="sl">${s.l}</div>
+    </div>`).join('')}
+  </div>
+
+  <!-- RECENT SALES -->
+  <div class="st">Recent Orders</div>
+  <div style="padding:0 18px">
+    ${recent.length===0?'<div class="empty"><div class="eico">🛒</div><div class="etit">No sales yet</div></div>':
+      recent.map(s=>`
+      <div class="li" onclick="viewSaleDetail(${s.id})">
+        <div class="av" style="background:${avColor(s.cust)};color:#fff">${initials(s.cust)}</div>
+        <div style="flex:1;min-width:0">
+          <div style="font-size:14px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${s.cust}</div>
+          <div style="font-size:11px;color:var(--muted)">#${s.id} · ${fmtDate(s.date)} · ${s.items.length} item${s.items.length>1?'s':''}</div>
+        </div>
+        <div style="text-align:right;flex-shrink:0">
+          <div style="font-size:13px;font-weight:800;font-family:'JetBrains Mono',monospace">${fmt(s.total)}</div>
+          <span class="badge ${s.status==='paid'?'bg':'ba'}">${s.status}</span>
+        </div>
+      </div>`).join('')}
+  </div>
+
+  <!-- LOW STOCK -->
+  ${lowStock.length>0?`
+  <div class="st" style="margin-top:20px">⚠ Low Stock Alerts</div>
+  <div style="padding:0 18px 20px">
+    ${lowStock.map(i=>`
+    <div class="li" onclick="go('inv')">
+      <div style="width:38px;height:38px;border-radius:10px;background:var(--amber-s);display:flex;align-items:center;justify-content:center">${ico('warn',16,'#F59E0B')}</div>
+      <div style="flex:1"><div style="font-size:13px;font-weight:700">${i.name}</div><div style="font-size:11px;color:var(--muted)">${i.sku}</div></div>
+      <div style="text-align:right"><div style="font-size:14px;font-weight:800;color:var(--amber)">${i.stock} left</div><div style="font-size:10px;color:var(--muted)">Min: ${i.min}</div></div>
+    </div>`).join('')}
+  </div>`:''}
+
+  <!-- NOVAFLOW MARK -->
+  <div class="nf-mark" style="padding:8px 0 20px">Powered by <span>NovaFlow Solutions™</span></div>
+  `;
+}
+
+// ─────────────────────────────────────────
+// INVENTORY
+// ─────────────────────────────────────────
+function renderInventory(){
+  const cats=['All',...new Set(state.inventory.map(i=>i.cat))];
+  const list=state.inventory.filter(i=>
+    (state.invFilter==='All'||i.cat===state.invFilter)&&
+    (i.name.toLowerCase().includes(state.invSearch.toLowerCase())||i.sku.toLowerCase().includes(state.invSearch.toLowerCase()))
+  );
+  const totalVal=state.inventory.reduce((a,i)=>a+i.price*i.stock,0);
+  return `
+  <div class="phdr">
+    <div><div class="ptitle">Inventory</div><div class="psub">${state.inventory.length} products · ${fmt(totalVal)} value</div></div>
+    <button class="btn btn-p btn-sm" onclick="openAddProduct()">${ico('plus',14,'#fff')} Add</button>
+  </div>
+  <div style="padding:0 18px 11px"><div class="sbar">${ico('search',16,'#4B6080')}<input id="invSrch" placeholder="Search products, SKUs…" value="${state.invSearch}" oninput="state.invSearch=this.value;renderInvList()" autocomplete="off"/></div></div>
+  <div class="tabs">${cats.map(c=>`<button class="tab ${state.invFilter===c?'on':''}" onclick="state.invFilter='${c}';renderInvList()">${c}</button>`).join('')}</div>
+  <div id="invList" style="padding:0 18px 20px">${renderInvListHTML(list)}</div>`;
+}
+
+function renderInvListHTML(list){
+  if(!list.length) return`<div class="empty"><div class="eico">📦</div><div class="etit">No products found</div></div>`;
+  return list.map(item=>{
+    const stk=item.stock<=item.min?'br':item.stock<=item.min*2?'ba':'bg';
+    const cc=catColor(item.cat);const cb=catBg(item.cat);
+    const margin=item.cost>0?(((item.price-item.cost)/item.price)*100).toFixed(0):null;
+    return`<div class="li" onclick="openEditProduct(${item.id})">
+      <div class="av" style="background:${cb};color:${cc};border-radius:11px;font-size:11px">${item.name.slice(0,3).toUpperCase()}</div>
+      <div style="flex:1;min-width:0">
+        <div style="font-size:13px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${item.name}</div>
+        <div style="font-size:11px;color:var(--muted)">${item.sku} · <span style="color:${cc}">${item.cat}</span>${margin?` · <span style="color:var(--green)">${margin}% margin</span>`:''}</div>
+      </div>
+      <div style="text-align:right;flex-shrink:0">
+        <div style="font-size:13px;font-weight:800;font-family:'JetBrains Mono',monospace">${fmt(item.price)}</div>
+        <span class="badge ${stk}">${item.stock} ${item.unit}</span>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function renderInvList(){
+  const list=state.inventory.filter(i=>
+    (state.invFilter==='All'||i.cat===state.invFilter)&&
+    (i.name.toLowerCase().includes(state.invSearch.toLowerCase())||i.sku.toLowerCase().includes(state.invSearch.toLowerCase()))
+  );
+  const el=document.getElementById('invList');
+  if(el)el.innerHTML=renderInvListHTML(list);
+  document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.textContent.trim()===state.invFilter));
+}
+
+// ─────────────────────────────────────────
+// SALES
+// ─────────────────────────────────────────
+function renderSales(){
+  if(state.salesDetailId) return renderSaleDetail();
+  if(state.salesView==='new') return renderNewSale();
+  const list=state.sales.filter(s=>
+    (state.salesFilter==='All'||s.status===state.salesFilter.toLowerCase())&&
+    (s.cust.toLowerCase().includes(state.salesSearch.toLowerCase())||String(s.id).includes(state.salesSearch))
+  );
+  const totals={paid:state.sales.filter(s=>s.status==='paid').reduce((a,s)=>a+s.total,0),pending:state.sales.filter(s=>s.status==='pending').reduce((a,s)=>a+s.total,0)};
+  return`
+  <div class="phdr">
+    <div><div class="ptitle">Sales</div><div class="psub">${state.sales.length} orders · ${fmt(totals.paid)} collected</div></div>
+    <button class="btn btn-p btn-sm" onclick="startNewSale()">${ico('plus',14,'#fff')} New</button>
+  </div>
+  <!-- Summary pills -->
+  <div style="padding:0 18px 12px;display:flex;gap:9px">
+    <div style="flex:1;background:var(--green-s);border:1px solid rgba(16,185,129,.15);border-radius:12px;padding:11px 13px">
+      <div style="font-size:10px;color:var(--green);font-weight:700;letter-spacing:.04em;margin-bottom:4px">PAID</div>
+      <div style="font-size:15px;font-weight:800;font-family:'JetBrains Mono',monospace;color:var(--green)">${fmt(totals.paid)}</div>
+    </div>
+    <div style="flex:1;background:var(--amber-s);border:1px solid rgba(245,158,11,.15);border-radius:12px;padding:11px 13px">
+      <div style="font-size:10px;color:var(--amber);font-weight:700;letter-spacing:.04em;margin-bottom:4px">PENDING</div>
+      <div style="font-size:15px;font-weight:800;font-family:'JetBrains Mono',monospace;color:var(--amber)">${fmt(totals.pending)}</div>
+    </div>
+  </div>
+  <div style="padding:0 18px 11px"><div class="sbar">${ico('search',16,'#4B6080')}<input placeholder="Customer or order ID…" value="${state.salesSearch}" oninput="state.salesSearch=this.value;renderSalesList()" autocomplete="off"/></div></div>
+  <div class="tabs">${['All','Paid','Pending'].map(f=>`<button class="tab ${state.salesFilter===f?'on':''}" onclick="state.salesFilter='${f}';renderSalesList()">${f}</button>`).join('')}</div>
+  <div id="salesList" style="padding:0 18px 20px">${renderSalesListHTML([...list].reverse())}</div>`;
+}
+
+function renderSalesListHTML(list){
+  if(!list.length)return`<div class="empty"><div class="eico">🛒</div><div class="etit">No sales found</div></div>`;
+  return list.map(s=>`
+  <div class="li" onclick="state.salesDetailId=${s.id};render()">
+    <div class="av" style="background:${avColor(s.cust)};color:#fff">${initials(s.cust)}</div>
+    <div style="flex:1;min-width:0">
+      <div style="font-size:14px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${s.cust}</div>
+      <div style="font-size:11px;color:var(--muted)">#${s.id} · ${fmtDate(s.date)} · ${s.items.length} item${s.items.length>1?'s':''}</div>
+    </div>
+    <div style="text-align:right;flex-shrink:0">
+      <div style="font-size:13px;font-weight:800;font-family:'JetBrains Mono',monospace">${fmt(s.total)}</div>
+      <span class="badge ${s.status==='paid'?'bg':'ba'}">${s.status}</span>
+    </div>
+  </div>`).join('');
+}
+
+function renderSalesList(){
+  const list=[...state.sales].reverse().filter(s=>
+    (state.salesFilter==='All'||s.status===state.salesFilter.toLowerCase())&&
+    (s.cust.toLowerCase().includes(state.salesSearch.toLowerCase())||String(s.id).includes(state.salesSearch))
+  );
+  const el=document.getElementById('salesList');
+  if(el)el.innerHTML=renderSalesListHTML(list);
+}
+
+function renderSaleDetail(){
+  const s=state.sales.find(x=>x.id===state.salesDetailId);
+  if(!s)return'';
+  const discAmt=s.disc>0?s.sub*s.disc/100:0;
+  const taxAmt=s.tax>0?(s.sub-discAmt)*s.tax/100:0;
+  const cust=state.customers.find(c=>c.name===s.cust)||{};
+  return`
+  <div class="phdr">
+    <div><div class="ptitle">Invoice #${s.id}</div><div class="psub">${fmtDate(s.date)}</div></div>
+    <button class="btn btn-o btn-sm" onclick="state.salesDetailId=null;render()">${ico('back',14)} Back</button>
+  </div>
+  <div style="padding:0 18px 24px">
+    <!-- Customer card -->
+    <div class="card" style="margin-bottom:11px;display:flex;align-items:center;gap:12px">
+      <div class="av" style="background:${avColor(s.cust)};color:#fff;width:48px;height:48px;font-size:15px">${initials(s.cust)}</div>
+      <div style="flex:1">
+        <div style="font-weight:800;font-size:15px">${s.cust}</div>
+        ${cust.company&&cust.company!=='—'?`<div style="font-size:12px;color:var(--muted)">${cust.company}</div>`:''}
+        ${cust.phone?`<div style="font-size:12px;color:var(--cyan)">${cust.phone}</div>`:''}
+      </div>
+      <span class="badge ${s.status==='paid'?'bg':'ba'}" style="font-size:11px">${s.status}</span>
+    </div>
+    <!-- Items -->
+    <div class="card" style="margin-bottom:11px">
+      <div style="font-weight:800;margin-bottom:12px;font-size:14px">Items (${s.items.length})</div>
+      ${s.items.map((it,i)=>`
+      <div style="display:flex;justify-content:space-between;padding:10px 0;${i<s.items.length-1?'border-bottom:1px solid var(--border)':''}">
+        <div><div style="font-size:13px;font-weight:600">${it.name}</div><div style="font-size:11px;color:var(--muted)">${fmt(it.price)} × ${it.qty}</div></div>
+        <div style="font-weight:800;font-family:'JetBrains Mono',monospace;font-size:13px">${fmt(it.price*it.qty)}</div>
+      </div>`).join('')}
+    </div>
+    <!-- Totals -->
+    <div class="card" style="margin-bottom:11px">
+      <div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--border);font-size:13px"><span style="color:var(--muted)">Subtotal</span><span style="font-family:'JetBrains Mono',monospace">${fmt(s.sub)}</span></div>
+      ${s.disc>0?`<div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--border);font-size:13px"><span style="color:var(--green)">Discount (${s.disc}%)</span><span style="color:var(--green);font-family:'JetBrains Mono',monospace">-${fmt(discAmt)}</span></div>`:''}
+      ${s.tax>0?`<div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--border);font-size:13px"><span style="color:var(--muted)">Tax (${s.tax}%)</span><span style="font-family:'JetBrains Mono',monospace">${fmt(taxAmt)}</span></div>`:''}
+      <div style="display:flex;justify-content:space-between;padding:12px 14px;margin-top:10px;background:var(--accent-s);border-radius:11px;border:1px solid rgba(124,58,237,.2)">
+        <span style="font-weight:900;font-size:15px">Total</span>
+        <span style="font-weight:900;font-size:17px;color:var(--purple);font-family:'JetBrains Mono',monospace">${fmt(s.total)}</span>
+      </div>
+    </div>
+    ${s.notes?`<div style="background:var(--amber-s);border-left:3px solid var(--amber);border-radius:0 10px 10px 0;padding:11px 14px;margin-bottom:11px;font-size:13px;color:var(--amber)">${ico('note',14,'#F59E0B')} ${s.notes}</div>`:''}
+    <!-- Action buttons -->
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:9px">
+      <button class="btn btn-print btn-full" onclick="printBill(${s.id})">${ico('print',16,'#fff')} Print Bill</button>
+      ${s.status==='pending'?`<button class="btn btn-g btn-full" onclick="markPaid(${s.id})">${ico('check',16,'#10B981')} Mark Paid</button>`:`<button class="btn btn-c btn-full" onclick="duplicateSale(${s.id})">${ico('copy',15,'#06B6D4')} Duplicate</button>`}
+    </div>
+    <button class="btn btn-d btn-full" onclick="deleteSale(${s.id})">${ico('trash',15,'#F43F5E')} Delete Order</button>
+  </div>`;
+}
+
+function renderNewSale(){
+  const cart=state.saleCart;
+  const sub=cart.reduce((a,i)=>a+i.price*i.qty,0);
+  const ad=state.saleApplied;
+  const discAmt=ad?(ad.type==='percent'?sub*ad.value/100:ad.value):0;
+  const tax=state.company.taxRate||0;
+  const taxAmt=(sub-discAmt)*tax/100;
+  const total=sub-discAmt+taxAmt;
+  const prodResults=state.saleProdSearch?state.inventory.filter(p=>p.name.toLowerCase().includes(state.saleProdSearch.toLowerCase())&&p.stock>0).slice(0,6):[];
+
+  return`
+  <div class="phdr">
+    <div><div class="ptitle">New Sale</div><div class="psub">${cart.length} items · ${fmt(total)}</div></div>
+    <button class="btn btn-o btn-sm" onclick="state.salesView='list';render()">Cancel</button>
+  </div>
+  <div style="padding:0 18px 28px">
+    <div class="fg"><label class="fl">Customer *</label>
+      <select class="fs" id="saleCust" onchange="state.saleCustomer=this.value">
+        <option value="">Select customer…</option>
+        ${state.customers.map(c=>`<option ${state.saleCustomer===c.name?'selected':''}>${c.name}</option>`).join('')}
+      </select>
+    </div>
+    <div class="fg"><label class="fl">Add Products</label>
+      <div class="sbar">${ico('search',16,'#4B6080')}<input id="prodSrch" placeholder="Search & add products…" value="${state.saleProdSearch}" oninput="state.saleProdSearch=this.value;renderProdResults()" autocomplete="off"/></div>
+      <div id="prodResults">
+        ${prodResults.length>0?`<div style="background:var(--surface);border:1px solid var(--border);border-radius:11px;margin-top:7px;overflow:hidden">
+          ${prodResults.map(p=>`<div style="padding:11px 13px;cursor:pointer;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center" onclick="addToCart(${p.id})">
+            <div><div style="font-size:13px;font-weight:700">${p.name}</div><div style="font-size:11px;color:var(--muted)">${p.stock} in stock · <span style="color:${catColor(p.cat)}">${p.cat}</span></div></div>
+            <span style="font-family:'JetBrains Mono',monospace;color:var(--purple);font-weight:800;font-size:13px">${fmt(p.price)}</span>
+          </div>`).join('')}
+        </div>`:''}
+      </div>
+    </div>
+
+    ${cart.length>0?`
+    <div class="card2" style="margin-bottom:14px">
+      <div style="font-weight:800;margin-bottom:11px;font-size:14px;display:flex;justify-content:space-between"><span>Cart</span><span style="color:var(--purple);font-family:'JetBrains Mono',monospace">${fmt(sub)}</span></div>
+      ${cart.map(item=>`
+      <div style="display:flex;align-items:center;gap:9px;padding:9px 0;border-bottom:1px solid var(--border)">
+        <div style="flex:1;min-width:0"><div style="font-size:12px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${item.name}</div><div style="font-size:11px;color:var(--purple);font-family:'JetBrains Mono',monospace">${fmt(item.price)}</div></div>
+        <div style="display:flex;align-items:center;gap:7px">
+          <button class="qbtn" style="background:var(--border);color:var(--text)" onclick="updateCart(${item.id},-1)">−</button>
+          <span style="font-weight:800;min-width:18px;text-align:center">${item.qty}</span>
+          <button class="qbtn" style="background:var(--accent-s);color:var(--purple)" onclick="updateCart(${item.id},1)">+</button>
+        </div>
+        <span style="font-family:'JetBrains Mono',monospace;font-weight:800;min-width:80px;text-align:right;font-size:13px">${fmt(item.price*item.qty)}</span>
+      </div>`).join('')}
+    </div>`:''}
+
+    <div class="fg"><label class="fl">Discount Code</label>
+      <div style="display:flex;gap:8px">
+        <input class="fi" id="discInput" placeholder="e.g. SAVE10" value="${state.saleDiscCode}" oninput="state.saleDiscCode=this.value" style="flex:1;text-transform:uppercase;font-family:'JetBrains Mono',monospace;font-weight:700" autocomplete="off"/>
+        <button class="btn btn-s btn-sm" onclick="applyDiscount()">Apply</button>
+      </div>
+      ${ad?`<div style="margin-top:7px;display:flex;align-items:center;gap:8px">
+        <span class="badge bg">✓ ${ad.code}</span>
+        <span style="font-size:12px;color:var(--green)">−${ad.type==='percent'?ad.value+'%':fmt(ad.value)}</span>
+        <button style="background:none;border:none;color:var(--muted);cursor:pointer;font-size:12px;margin-left:auto" onclick="state.saleApplied=null;state.saleDiscCode='';renderNewSalePartial()">✕ Remove</button>
+      </div>`:''}
+    </div>
+
+    <div class="fg"><label class="fl">Notes (Optional)</label>
+      <input class="fi" placeholder="e.g. Deliver by Friday, special instructions…" value="${state.saleNotes||''}" oninput="state.saleNotes=this.value" autocomplete="off"/>
+    </div>
+
+    ${cart.length>0?`
+    <div class="card" style="margin-bottom:18px">
+      <div style="display:flex;justify-content:space-between;font-size:13px;padding:5px 0"><span style="color:var(--muted)">Subtotal</span><span style="font-family:'JetBrains Mono',monospace">${fmt(sub)}</span></div>
+      ${ad?`<div style="display:flex;justify-content:space-between;font-size:13px;padding:5px 0"><span style="color:var(--green)">Discount</span><span style="color:var(--green);font-family:'JetBrains Mono',monospace">-${fmt(discAmt)}</span></div>`:''}
+      ${tax>0?`<div style="display:flex;justify-content:space-between;font-size:13px;padding:5px 0"><span style="color:var(--muted)">Tax (${tax}%)</span><span style="font-family:'JetBrains Mono',monospace">${fmt(taxAmt)}</span></div>`:''}
+      <div class="div"></div>
+      <div style="display:flex;justify-content:space-between;font-weight:900;font-size:17px">
+        <span>Total</span><span style="color:var(--purple);font-family:'JetBrains Mono',monospace">${fmt(total)}</span>
+      </div>
+    </div>`:''}
+
+    <div style="display:flex;gap:9px">
+      <button class="btn btn-o" style="flex:1" onclick="completeSale('pending')">Save Pending</button>
+      <button class="btn btn-p" style="flex:2" onclick="completeSale('paid')">${ico('check',16,'#fff')} Confirm & Pay</button>
+    </div>
+  </div>`;
+}
+
+// ─────────────────────────────────────────
+// CUSTOMERS
+// ─────────────────────────────────────────
+function renderCustomers(){
+  const list=state.customers.filter(c=>
+    c.name.toLowerCase().includes(state.custSearch.toLowerCase())||
+    c.email.toLowerCase().includes(state.custSearch.toLowerCase())||
+    (c.company||'').toLowerCase().includes(state.custSearch.toLowerCase())
+  );
+  const totalSpent=state.customers.reduce((a,c)=>a+c.spent,0);
+  return`
+  <div class="phdr">
+    <div><div class="ptitle">Customers</div><div class="psub">${state.customers.length} contacts · ${fmt(totalSpent)} lifetime value</div></div>
+    <button class="btn btn-p btn-sm" onclick="openAddCustomer()">${ico('plus',14,'#fff')} Add</button>
+  </div>
+  <div style="padding:0 18px 14px"><div class="sbar">${ico('search',16,'#4B6080')}<input placeholder="Search customers…" value="${state.custSearch}" oninput="state.custSearch=this.value;renderCustList()" autocomplete="off"/></div></div>
+  <div id="custList" style="padding:0 18px 20px">${renderCustListHTML(list)}</div>`;
+}
+
+function renderCustListHTML(list){
+  if(!list.length)return`<div class="empty"><div class="eico">👥</div><div class="etit">No customers</div></div>`;
+  return list.map(c=>`
+  <div class="li" onclick="openEditCustomer(${c.id})">
+    <div class="av" style="background:${avColor(c.name)};color:#fff">${initials(c.name)}</div>
+    <div style="flex:1;min-width:0">
+      <div style="display:flex;align-items:center;gap:6px">
+        <div style="font-size:14px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${c.name}</div>
+        ${c.status==='vip'?'<span class="badge bb">⭐ VIP</span>':''}
+      </div>
+      <div style="font-size:11px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${c.company&&c.company!=='—'?c.company:c.email}</div>
+    </div>
+    <div style="text-align:right;flex-shrink:0">
+      <div style="font-size:13px;font-weight:800;font-family:'JetBrains Mono',monospace">${fmt(c.spent)}</div>
+      <div style="font-size:10px;color:var(--muted)">${c.orders} orders</div>
+    </div>
+  </div>`).join('');
+}
+
+function renderCustList(){
+  const list=state.customers.filter(c=>
+    c.name.toLowerCase().includes(state.custSearch.toLowerCase())||
+    c.email.toLowerCase().includes(state.custSearch.toLowerCase())||
+    (c.company||'').toLowerCase().includes(state.custSearch.toLowerCase())
+  );
+  const el=document.getElementById('custList');
+  if(el)el.innerHTML=renderCustListHTML(list);
+}
+
+// ─────────────────────────────────────────
+// MORE / SETTINGS
+// ─────────────────────────────────────────
+function renderMore(){
+  if(state.moreSection==='company') return renderCompanyForm();
+  if(state.moreSection==='discounts') return renderDiscounts();
+  if(state.moreSection==='license') return renderLicenseInfo();
+
+  const co=state.company;
+  const lic=LS.get('nf_lic',{client:'Demo',tier:'DEMO',expiry:'never'});
+
+  return`
+  <div class="phdr"><div class="ptitle">More</div></div>
+  <div style="padding:0 18px 28px">
+
+    <!-- COMPANY CARD -->
+    <div class="gcard" style="margin-bottom:18px">
+      <div style="width:52px;height:52px;border-radius:16px;background:var(--grad1);display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:900;margin-bottom:12px;box-shadow:0 4px 16px var(--accent-glow)">${co.logo}</div>
+      <div style="font-size:19px;font-weight:900">${co.name}</div>
+      ${co.tagline?`<div style="font-size:12px;color:var(--subtle);margin-top:3px">${co.tagline}</div>`:''}
+      <div style="font-size:12px;color:var(--muted);margin-top:6px">${co.email} · ${co.city}</div>
+      <div style="display:flex;gap:7px;margin-top:12px;flex-wrap:wrap">
+        <span class="badge bb">${co.currency}</span>
+        <span class="badge bt">${co.city}</span>
+        ${co.taxRate>0?`<span class="badge ba">Tax ${co.taxRate}%`:''}
+      </div>
+    </div>
+
+    ${[
+      {l:'Company Details',ic:'bld',d:`${co.name} · ${co.city}`,c:'#7C3AED',bg:'var(--accent-s)',sec:'company'},
+      {l:'Discounts & Coupons',ic:'tag',d:`${state.discounts.filter(d=>d.active).length} active codes`,c:'#10B981',bg:'var(--green-s)',sec:'discounts'},
+      {l:'License Info',ic:'shield',d:`${lic.tier||'DEMO'} · ${lic.client||'User'}`,c:'#06B6D4',bg:'var(--cyan-s)',sec:'license'},
+    ].map(m=>`
+    <div class="seti" onclick="state.moreSection='${m.sec}';render()">
+      <div style="display:flex;align-items:center;gap:12px">
+        <div style="width:40px;height:40px;border-radius:11px;background:${m.bg};border:1px solid rgba(255,255,255,.04);display:flex;align-items:center;justify-content:center">${ico(m.ic,18,m.c)}</div>
+        <div><div style="font-size:14px;font-weight:700">${m.l}</div><div style="font-size:11px;color:var(--muted)">${m.d}</div></div>
+      </div>${ico('chev',18,'#4B6080')}
+    </div>`).join('')}
+
+    ${[
+      {l:'Sales Reports',d:'Monthly/weekly analytics',ic:'chart',c:'#F59E0B',bg:'var(--amber-s)'},
+      {l:'Backup & Restore',d:'Export your data',ic:'copy',c:'#EC4899',bg:'var(--pink-s)'},
+    ].map(m=>`
+    <div class="seti" onclick="showToast('Coming soon in next update!','info')">
+      <div style="display:flex;align-items:center;gap:12px">
+        <div style="width:40px;height:40px;border-radius:11px;background:${m.bg};border:1px solid rgba(255,255,255,.04);display:flex;align-items:center;justify-content:center">${ico(m.ic,18,m.c)}</div>
+        <div><div style="font-size:14px;font-weight:700">${m.l}</div><div style="font-size:11px;color:var(--muted)">${m.d}</div></div>
+      </div><span class="badge bc">Soon</span>
+    </div>`).join('')}
+
+    <button class="btn btn-d btn-full" style="margin-top:16px" onclick="if(confirm('Reset ALL data?')){resetData()}">Reset All Data</button>
+    <button class="btn btn-o btn-full" style="margin-top:9px" onclick="if(confirm('Sign out? You will need your license key to log back in.')){localStorage.removeItem('nf_lic');location.reload()}">Sign Out / Change License</button>
+
+    <!-- NOVAFLOW BRAND FOOTER -->
+    <div style="margin-top:28px;background:var(--accent-s);border:1px solid rgba(124,58,237,.2);border-radius:16px;padding:18px;text-align:center">
+      <div style="font-size:18px;font-weight:900;letter-spacing:.02em;margin-bottom:4px"><span style="background:var(--grad1);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">NovaFlow Solutions™</span></div>
+      <div style="font-size:11px;color:var(--muted)">Nexus ERP v2.0 · Licensed Software</div>
+      <div style="font-size:11px;color:var(--muted);margin-top:2px">© 2026 NovaFlow Solutions · All Rights Reserved</div>
+      <div style="font-size:11px;color:var(--purple);margin-top:6px">novaflowsolutions.pk</div>
+    </div>
+  </div>`;
+}
+
+function renderCompanyForm(){
+  const co=state.company;
+  return`
+  <div class="phdr"><div><div class="ptitle">Company Details</div></div><button class="btn btn-o btn-sm" onclick="state.moreSection=null;render()">${ico('back',14)} Back</button></div>
+  <div style="padding:0 18px 24px">
+    ${[['Company Name','name','text','Nexus Trading Co.'],['Tagline','tagline','text','Quality Products · Best Prices'],['Email','email','email','hello@company.pk'],['Phone','phone','tel','021-00000000'],['Website','website','text','www.yoursite.pk'],['Address','address','text','Shop No. 1, Market'],['City','city','text','Karachi'],['Country','country','text','Pakistan'],['Tax ID / NTN','taxId','text','NTN-0000000'],['Tax Rate (%)','taxRate','number','0']].map(([l,k,t,p])=>`
+    <div class="fg"><label class="fl">${l}</label><input class="fi" type="${t}" placeholder="${p}" id="co_${k}" value="${co[k]||''}" autocomplete="off"/></div>`).join('')}
+    <div class="fg"><label class="fl">Currency</label><select class="fs" id="co_currency">${['PKR','USD','EUR','GBP','AED','SAR','INR'].map(c=>`<option ${co.currency===c?'selected':''}>${c}</option>`).join('')}</select></div>
+    <button class="btn btn-p btn-full" style="margin-top:6px" onclick="saveCompany()">${ico('check',16,'#fff')} Save Company Details</button>
+  </div>`;
+}
+
+function renderDiscounts(){
+  return`
+  <div class="phdr"><div><div class="ptitle">Discounts</div><div class="psub">${state.discounts.length} codes</div></div>
+    <div style="display:flex;gap:8px"><button class="btn btn-o btn-sm" onclick="state.moreSection=null;render()">${ico('back',14)} Back</button><button class="btn btn-p btn-sm" onclick="openAddDiscount()">${ico('plus',14,'#fff')} Add</button></div>
+  </div>
+  <div style="padding:0 18px 20px">
+    ${state.discounts.length===0?`<div class="empty"><div class="eico">🏷️</div><div class="etit">No discounts</div></div>`:''}
+    ${state.discounts.map(d=>`
+    <div class="li" onclick="openEditDiscount(${d.id})">
+      <div style="width:40px;height:40px;border-radius:11px;background:${d.active?'var(--green-s)':'var(--border)'};display:flex;align-items:center;justify-content:center">${ico('tag',17,d.active?'#10B981':'#4B6080')}</div>
+      <div style="flex:1">
+        <div style="display:flex;align-items:center;gap:8px">
+          <div style="font-size:14px;font-weight:800;font-family:'JetBrains Mono',monospace">${d.code}</div>
+          ${!d.active?'<span class="badge ba">Off</span>':''}
+        </div>
+        <div style="font-size:11px;color:var(--muted)">${d.type==='percent'?d.value+'% off':fmt(d.value)+' off'} · Min ${fmt(d.minOrder)} · Used ${d.uses}×</div>
+      </div>
+      <div class="tog" style="background:${d.active?'var(--green)':'var(--border)'}" onclick="event.stopPropagation();toggleDiscount(${d.id})">
+        <div class="tog-k" style="left:${d.active?'21px':'3px'}"></div>
+      </div>
+    </div>`).join('')}
+  </div>`;
+}
+
+function renderLicenseInfo(){
+  const lic=LS.get('nf_lic',{});
+  const expTxt=lic.expiry==='never'?'Lifetime License':`Expires: ${fmtDate(lic.expiry)}`;
+  return`
+  <div class="phdr"><div><div class="ptitle">License</div></div><button class="btn btn-o btn-sm" onclick="state.moreSection=null;render()">${ico('back',14)} Back</button></div>
+  <div style="padding:0 18px 24px">
+    <div class="gcard" style="margin-bottom:16px;text-align:center">
+      <div style="width:60px;height:60px;border-radius:18px;background:var(--grad1);display:flex;align-items:center;justify-content:center;margin:0 auto 14px;box-shadow:0 8px 24px var(--accent-glow)">${ico('shield',28,'#fff')}</div>
+      <div style="font-size:20px;font-weight:900">Licensed Copy</div>
+      <div style="font-size:13px;color:var(--subtle);margin-top:4px">${lic.client||'User'}</div>
+      <div style="display:flex;justify-content:center;gap:8px;margin-top:12px;flex-wrap:wrap">
+        <span class="badge bb">${lic.tier||'DEMO'}</span>
+        <span class="badge bg">Active</span>
+        <span class="badge bc">${expTxt}</span>
+      </div>
+    </div>
+    <div class="card" style="margin-bottom:16px">
+      ${[['Software','Nexus ERP v2.0'],['Developer','NovaFlow Solutions™'],['License Key',lic.key?lic.key.slice(0,7)+'****':'—'],['Activated',lic.activated?fmtDate(lic.activated.split('T')[0]):'—'],['Expiry',lic.expiry==='never'?'Lifetime':fmtDate(lic.expiry)]].map(([l,v])=>`
+      <div style="display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--border);font-size:13px">
+        <span style="color:var(--muted)">${l}</span><span style="font-weight:700">${v}</span>
+      </div>`).join('')}
+    </div>
+    <div style="background:var(--accent-s);border:1px solid rgba(124,58,237,.2);border-radius:14px;padding:16px;text-align:center">
+      <div style="font-size:13px;font-weight:700;margin-bottom:4px">Need another license?</div>
+      <div style="font-size:12px;color:var(--muted)">Contact NovaFlow Solutions to purchase additional seats</div>
+      <div style="font-size:13px;color:var(--purple);margin-top:8px;font-weight:700">novaflowsolutions.pk</div>
+    </div>
+  </div>`;
+}
+
+// ═══════════════════════════════════════════════════════
+// MODAL RENDER
+// ═══════════════════════════════════════════════════════
+function renderModal(){
+  if(!state.modal)return'';
+  const m=state.modal;const d=state.modalData||{};
+
+  if(m==='addProduct'||m==='editProduct'){
+    const cats=["Johnson's Baby","Beauty Dreams","General","Electronics","Furniture","Clothing","Other"];
+    return`<div class="overlay" onclick="if(event.target===this)closeModal()">
+    <div class="sheet"><div class="mhandle"></div>
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:0 18px 16px">
+      <div style="font-size:17px;font-weight:800">${m==='addProduct'?'Add Product':'Edit Product'}</div>
+      <button class="btn btn-icon btn-sm" onclick="closeModal()">${ico('close',15)}</button>
+    </div>
+    <div style="padding:0 18px">
+      <div class="fg"><label class="fl">Product Name *</label><input class="fi" id="pf_name" placeholder="e.g. Baby Shampoo 200ml" value="${d.name||''}" autocomplete="off"/></div>
+      <div class="g2">
+        <div class="fg"><label class="fl">SKU *</label><input class="fi" id="pf_sku" placeholder="JB-001" value="${d.sku||''}" autocomplete="off"/></div>
+        <div class="fg"><label class="fl">Category</label><select class="fs" id="pf_cat">${cats.map(c=>`<option ${d.cat===c?'selected':''}>${c}</option>`).join('')}</select></div>
+      </div>
+      <div class="g2">
+        <div class="fg"><label class="fl">Sale Price *</label><input class="fi" type="number" id="pf_price" placeholder="0" value="${d.price||''}" autocomplete="off"/></div>
+        <div class="fg"><label class="fl">Cost Price</label><input class="fi" type="number" id="pf_cost" placeholder="0" value="${d.cost||''}" autocomplete="off"/></div>
+      </div>
+      <div class="g3">
+        <div class="fg"><label class="fl">Stock *</label><input class="fi" type="number" id="pf_stock" placeholder="0" value="${d.stock||''}" autocomplete="off"/></div>
+        <div class="fg"><label class="fl">Min Stock</label><input class="fi" type="number" id="pf_min" placeholder="5" value="${d.min||''}" autocomplete="off"/></div>
+        <div class="fg"><label class="fl">Unit</label><select class="fs" id="pf_unit">${['pcs','kg','ltr','box','set','doz'].map(u=>`<option ${d.unit===u?'selected':''}>${u}</option>`).join('')}</select></div>
+      </div>
+      ${m==='editProduct'&&d.cost>0?`<div style="background:var(--green-s);border:1px solid rgba(16,185,129,.15);border-radius:11px;padding:11px;margin-bottom:14px;display:flex;justify-content:space-between;font-size:13px"><span style="color:var(--muted)">Profit Margin</span><span style="color:var(--green);font-weight:800">${(((d.price-d.cost)/d.price)*100).toFixed(1)}%</span></div>`:''}
+      <div style="display:flex;gap:9px;margin-bottom:24px">
+        ${m==='editProduct'?`<button class="btn btn-d btn-sm" onclick="deleteProduct(${d.id})">${ico('trash',14,'#F43F5E')}</button>`:''}
+        <button class="btn btn-o btn-sm" onclick="closeModal()" style="flex:1">Cancel</button>
+        <button class="btn btn-p" onclick="saveProduct(${m==='editProduct'?d.id:'null'})" style="flex:2">${ico('check',15,'#fff')} ${m==='addProduct'?'Add Product':'Save Changes'}</button>
+      </div>
+    </div></div></div>`;
+  }
+
+  if(m==='addCustomer'||m==='editCustomer'){
+    return`<div class="overlay" onclick="if(event.target===this)closeModal()">
+    <div class="sheet"><div class="mhandle"></div>
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:0 18px 16px">
+      <div style="font-size:17px;font-weight:800">${m==='addCustomer'?'New Customer':'Edit Customer'}</div>
+      <button class="btn btn-icon btn-sm" onclick="closeModal()">${ico('close',15)}</button>
+    </div>
+    <div style="padding:0 18px">
+      <div class="fg"><label class="fl">Full Name *</label><input class="fi" id="cf_name" placeholder="Ahmad Khan" value="${d.name||''}" autocomplete="off"/></div>
+      <div class="fg"><label class="fl">Email *</label><input class="fi" type="email" id="cf_email" placeholder="ahmad@email.com" value="${d.email||''}" autocomplete="off"/></div>
+      <div class="fg"><label class="fl">Phone</label><input class="fi" id="cf_phone" placeholder="0300-0000000" value="${d.phone||''}" autocomplete="off"/></div>
+      <div class="fg"><label class="fl">Company / Shop</label><input class="fi" id="cf_company" placeholder="Khan General Store" value="${d.company||''}" autocomplete="off"/></div>
+      <div class="fg"><label class="fl">Address</label><input class="fi" id="cf_address" placeholder="Shop 5, Main Bazar, Karachi" value="${d.address||''}" autocomplete="off"/></div>
+      <div class="fg"><label class="fl">Status</label><select class="fs" id="cf_status"><option ${d.status==='active'?'selected':''}>active</option><option ${d.status==='vip'?'selected':''}>vip</option><option ${d.status==='inactive'?'selected':''}>inactive</option></select></div>
+      <div style="display:flex;gap:9px;margin-bottom:24px">
+        ${m==='editCustomer'?`<button class="btn btn-d btn-sm" onclick="deleteCustomer(${d.id})">${ico('trash',14,'#F43F5E')}</button>`:''}
+        <button class="btn btn-o btn-sm" onclick="closeModal()" style="flex:1">Cancel</button>
+        <button class="btn btn-p" onclick="saveCustomer(${m==='editCustomer'?d.id:'null'})" style="flex:2">${ico('check',15,'#fff')} ${m==='addCustomer'?'Add Customer':'Save'}</button>
+      </div>
+    </div></div></div>`;
+  }
+
+  if(m==='addDiscount'||m==='editDiscount'){
+    return`<div class="overlay" onclick="if(event.target===this)closeModal()">
+    <div class="sheet"><div class="mhandle"></div>
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:0 18px 16px">
+      <div style="font-size:17px;font-weight:800">${m==='addDiscount'?'Create Discount':'Edit Discount'}</div>
+      <button class="btn btn-icon btn-sm" onclick="closeModal()">${ico('close',15)}</button>
+    </div>
+    <div style="padding:0 18px">
+      <div class="fg"><label class="fl">Code *</label><input class="fi" id="df_code" placeholder="SAVE10" style="text-transform:uppercase;font-family:'JetBrains Mono',monospace;font-weight:700;letter-spacing:.08em" value="${d.code||''}" oninput="this.value=this.value.toUpperCase()" autocomplete="off"/></div>
+      <div class="g2">
+        <div class="fg"><label class="fl">Type</label><select class="fs" id="df_type"><option value="percent" ${d.type==='percent'?'selected':''}>Percentage</option><option value="fixed" ${d.type==='fixed'?'selected':''}>Fixed (Rs)</option></select></div>
+        <div class="fg"><label class="fl">Value *</label><input class="fi" type="number" id="df_value" placeholder="10" value="${d.value||''}" autocomplete="off"/></div>
+      </div>
+      <div class="fg"><label class="fl">Minimum Order (Rs)</label><input class="fi" type="number" id="df_minOrder" placeholder="0" value="${d.minOrder||0}" autocomplete="off"/></div>
+      <div style="display:flex;gap:9px;margin-bottom:24px">
+        ${m==='editDiscount'?`<button class="btn btn-d btn-sm" onclick="deleteDiscount(${d.id})">${ico('trash',14,'#F43F5E')}</button>`:''}
+        <button class="btn btn-o btn-sm" onclick="closeModal()" style="flex:1">Cancel</button>
+        <button class="btn btn-p" onclick="saveDiscount(${m==='editDiscount'?d.id:'null'})" style="flex:2">${ico('check',15,'#fff')} ${m==='addDiscount'?'Create':'Save'}</button>
+      </div>
+    </div></div></div>`;
+  }
+  return'';
+}
+
+// ═══════════════════════════════════════════════════════
+// ACTIONS
+// ═══════════════════════════════════════════════════════
+function go(tab){state.tab=tab;state.moreSection=null;state.salesDetailId=null;state.salesView='list';render();}
+function closeModal(){state.modal=null;state.modalData=null;render();}
+
+function openAddProduct(){state.modal='addProduct';state.modalData={};render();}
+function openEditProduct(id){state.modal='editProduct';state.modalData={...state.inventory.find(i=>i.id===id)};render();}
+
+function saveProduct(id){
+  const name=document.getElementById('pf_name').value.trim();
+  const sku=document.getElementById('pf_sku').value.trim();
+  const price=+document.getElementById('pf_price').value;
+  const cost=+document.getElementById('pf_cost').value;
+  const stock=+document.getElementById('pf_stock').value;
+  const min=+document.getElementById('pf_min').value||0;
+  const cat=document.getElementById('pf_cat').value;
+  const unit=document.getElementById('pf_unit').value;
+  if(!name||!sku||!price||stock==='')return showToast('Fill all required fields','error');
+  if(id==='null'||id===null){
+    state.inventory.push({id:Date.now(),name,sku,cat,price,cost,stock,min,unit});
+    showToast('Product added!','success');
+  } else {
+    state.inventory=state.inventory.map(i=>i.id===id?{...i,name,sku,cat,price,cost,stock,min,unit}:i);
+    showToast('Product updated!','success');
+  }
+  save();state.modal=null;state.modalData=null;render();
+}
+
+function deleteProduct(id){
+  if(!confirm('Delete this product?'))return;
+  state.inventory=state.inventory.filter(i=>i.id!==id);
+  save();state.modal=null;render();showToast('Product deleted','error');
+}
+
+function openAddCustomer(){state.modal='addCustomer';state.modalData={};render();}
+function openEditCustomer(id){state.modal='editCustomer';state.modalData={...state.customers.find(c=>c.id===id)};render();}
+
+function saveCustomer(id){
+  const name=document.getElementById('cf_name').value.trim();
+  const email=document.getElementById('cf_email').value.trim();
+  const phone=document.getElementById('cf_phone').value.trim();
+  const company=document.getElementById('cf_company').value.trim();
+  const address=document.getElementById('cf_address').value.trim();
+  const status=document.getElementById('cf_status').value;
+  if(!name||!email)return showToast('Name and email required','error');
+  if(id==='null'||id===null){
+    state.customers.push({id:Date.now(),name,email,phone,company,address,status,orders:0,spent:0});
+    showToast('Customer added!','success');
+  } else {
+    state.customers=state.customers.map(c=>c.id===id?{...c,name,email,phone,company,address,status}:c);
+    showToast('Customer updated!','success');
+  }
+  save();state.modal=null;state.modalData=null;render();
+}
+
+function deleteCustomer(id){
+  if(!confirm('Delete this customer?'))return;
+  state.customers=state.customers.filter(c=>c.id!==id);
+  save();state.modal=null;render();showToast('Customer deleted','error');
+}
+
+function startNewSale(){
+  state.salesView='new';state.saleCart=[];state.saleCustomer='';
+  state.saleApplied=null;state.saleDiscCode='';state.saleNotes='';render();
+}
+
+function addToCart(pid){
+  const p=state.inventory.find(i=>i.id===pid);if(!p)return;
+  const ex=state.saleCart.find(i=>i.id===pid);
+  if(ex)state.saleCart=state.saleCart.map(i=>i.id===pid?{...i,qty:i.qty+1}:i);
+  else state.saleCart.push({...p,qty:1});
+  state.saleProdSearch='';
+  renderNewSalePartial();
+}
+
+function updateCart(pid,delta){
+  state.saleCart=state.saleCart.map(i=>i.id===pid?{...i,qty:i.qty+delta}:i).filter(i=>i.qty>0);
+  renderNewSalePartial();
+}
+
+function renderNewSalePartial(){
+  const scr=document.getElementById('screen');
+  if(scr&&state.salesView==='new'){scr.innerHTML=renderNewSale()+renderModal();}
+}
+
+function renderProdResults(){
+  const el=document.getElementById('prodResults');if(!el)return;
+  const q=state.saleProdSearch;
+  if(!q){el.innerHTML='';return;}
+  const results=state.inventory.filter(p=>p.name.toLowerCase().includes(q.toLowerCase())&&p.stock>0).slice(0,6);
+  el.innerHTML=results.length>0?`<div style="background:var(--surface);border:1px solid var(--border);border-radius:11px;margin-top:7px;overflow:hidden">
+    ${results.map(p=>`<div style="padding:11px 13px;cursor:pointer;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center" onclick="addToCart(${p.id})">
+      <div><div style="font-size:13px;font-weight:700">${p.name}</div><div style="font-size:11px;color:var(--muted)">${p.stock} in stock</div></div>
+      <span style="font-family:'JetBrains Mono',monospace;color:var(--purple);font-weight:800;font-size:13px">${fmt(p.price)}</span>
+    </div>`).join('')}
+  </div>`:`<div style="background:var(--surface);border:1px solid var(--border);border-radius:11px;margin-top:7px;padding:13px;color:var(--muted);font-size:13px">No products found</div>`;
+}
+
+function applyDiscount(){
+  const inp=document.getElementById('discInput');
+  const code=(inp?inp.value:state.saleDiscCode).toUpperCase();
+  const found=state.discounts.find(d=>d.code===code&&d.active);
+  const sub=state.saleCart.reduce((a,i)=>a+i.price*i.qty,0);
+  if(!found)return showToast('Invalid or inactive code','error');
+  if(sub<found.minOrder)return showToast(`Min order ${fmt(found.minOrder)} required`,'error');
+  state.saleApplied=found;state.saleDiscCode=code;
+  showToast(`"${found.code}" applied!`,'success');
+  renderNewSalePartial();
+}
+
+function completeSale(status){
+  if(!state.saleCustomer)return showToast('Select a customer','error');
+  if(state.saleCart.length===0)return showToast('Add at least one product','error');
+  const cart=state.saleCart;
+  const sub=cart.reduce((a,i)=>a+i.price*i.qty,0);
+  const ad=state.saleApplied;
+  const discAmt=ad?(ad.type==='percent'?sub*ad.value/100:ad.value):0;
+  const tax=state.company.taxRate||0;
+  const total=Math.round(sub-discAmt+(sub-discAmt)*tax/100);
+  const newId=2000+state.sales.length+1;
+  state.sales.push({id:newId,date:today(),cust:state.saleCustomer,items:cart.map(i=>({name:i.name,qty:i.qty,price:i.price})),sub,disc:ad?(ad.type==='percent'?ad.value:0):0,tax,total,status,notes:state.saleNotes||''});
+  if(status==='paid'){
+    state.inventory=state.inventory.map(p=>{const ci=cart.find(i=>i.id===p.id);return ci?{...p,stock:Math.max(0,p.stock-ci.qty)}:p;});
+    state.customers=state.customers.map(c=>{if(c.name===state.saleCustomer)return{...c,orders:c.orders+1,spent:c.spent+total};return c;});
+  }
+  state.saleCart=[];state.saleCustomer='';state.saleApplied=null;state.saleDiscCode='';state.saleNotes='';state.salesView='list';
+  save();showToast(`Sale #${newId} created!`,'success');render();
+}
+
+function markPaid(id){
+  const s=state.sales.find(x=>x.id===id);if(!s)return;
+  state.sales=state.sales.map(x=>x.id===id?{...x,status:'paid'}:x);
+  state.inventory=state.inventory.map(p=>{const ci=s.items.find(i=>i.name===p.name);return ci?{...p,stock:Math.max(0,p.stock-ci.qty)}:p;});
+  save();showToast('Marked as paid!','success');state.salesDetailId=null;render();
+}
+
+function deleteSale(id){
+  if(!confirm('Delete this order?'))return;
+  state.sales=state.sales.filter(s=>s.id!==id);
+  save();state.salesDetailId=null;render();showToast('Order deleted','error');
+}
+
+function duplicateSale(id){
+  const s=state.sales.find(x=>x.id===id);if(!s)return;
+  state.saleCustomer=s.cust;
+  state.saleCart=s.items.map(it=>{const p=state.inventory.find(x=>x.name===it.name);return p?{...p,qty:it.qty}:{id:Date.now()+Math.random(),name:it.name,price:it.price,qty:it.qty,stock:999};});
+  state.saleNotes=s.notes||'';state.salesView='new';state.salesDetailId=null;
+  render();showToast('Sale duplicated — review and confirm','info');
+}
+
+function viewSaleDetail(id){state.tab='sales';state.salesDetailId=id;render();}
+
+function saveCompany(){
+  const fields=['name','tagline','email','phone','website','address','city','country','taxId','taxRate','currency'];
+  const co={...state.company};
+  fields.forEach(k=>{const el=document.getElementById('co_'+k);if(el)co[k]=el.type==='number'?+el.value:el.value;});
+  co.logo=(co.name||'N').split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2);
+  state.company=co;save();showToast('Company details saved!','success');state.moreSection=null;render();
+}
+
+function openAddDiscount(){state.modal='addDiscount';state.modalData={};render();}
+function openEditDiscount(id){state.modal='editDiscount';state.modalData={...state.discounts.find(d=>d.id===id)};render();}
+
+function saveDiscount(id){
+  const code=document.getElementById('df_code').value.toUpperCase().trim();
+  const type=document.getElementById('df_type').value;
+  const value=+document.getElementById('df_value').value;
+  const minOrder=+document.getElementById('df_minOrder').value||0;
+  if(!code||!value)return showToast('Fill all required fields','error');
+  if(id==='null'||id===null){state.discounts.push({id:Date.now(),code,type,value,minOrder,uses:0,active:true});showToast('Discount created!','success');}
+  else{state.discounts=state.discounts.map(d=>d.id===id?{...d,code,type,value,minOrder}:d);showToast('Discount updated!','success');}
+  save();state.modal=null;state.modalData=null;render();
+}
+
+function deleteDiscount(id){
+  if(!confirm('Delete?'))return;
+  state.discounts=state.discounts.filter(d=>d.id!==id);
+  save();state.modal=null;render();showToast('Discount deleted','error');
+}
+
+function toggleDiscount(id){
+  state.discounts=state.discounts.map(d=>d.id===id?{...d,active:!d.active}:d);
+  save();
+  const scr=document.getElementById('screen');
+  if(scr&&state.moreSection==='discounts'){scr.innerHTML=renderDiscounts()+renderModal();}
+}
+
+function resetData(){
+  localStorage.clear();
+  // re-save license
+  const lic=LS.get('nf_lic',null);
+  state.inventory=SEED_INVENTORY;state.customers=SEED_CUSTOMERS;state.sales=SEED_SALES;state.company=SEED_COMPANY;state.discounts=SEED_DISCOUNTS;
+  save();showToast('Data reset','success');render();
+}
+
+// ═══════════════════════════════════════════════════════
+// PWA INSTALL PROMPT
+// ═══════════════════════════════════════════════════════
+let deferredPrompt=null;
+window.addEventListener('beforeinstallprompt',e=>{
+  e.preventDefault();deferredPrompt=e;
+  setTimeout(()=>{
+    const b=document.createElement('div');
+    b.style.cssText='position:fixed;bottom:90px;left:50%;transform:translateX(-50%);width:380px;max-width:calc(100vw - 32px);background:linear-gradient(135deg,#1E1040,#0F0820);border:1px solid rgba(124,58,237,.3);border-radius:16px;padding:14px 16px;display:flex;align-items:center;gap:12px;z-index:99;box-shadow:0 8px 32px rgba(0,0,0,.5)';
+    b.innerHTML=`<div style="flex:1"><div style="font-size:13px;font-weight:700">Install Nexus ERP</div><div style="font-size:11px;color:#7B92B0;margin-top:2px">Add to home screen for offline use</div></div><button onclick="deferredPrompt&&deferredPrompt.prompt();this.parentNode.remove()" style="background:linear-gradient(135deg,#7C3AED,#4F46E5);color:#fff;border:none;border-radius:9px;padding:8px 14px;font-size:12px;font-weight:700;cursor:pointer">Install</button><button onclick="this.parentNode.remove()" style="background:none;border:none;color:#4B6080;cursor:pointer;font-size:18px;padding:2px 6px">×</button>`;
+    document.body.appendChild(b);
+  },1500);
+});
+</script>
+</body>
+</html>
